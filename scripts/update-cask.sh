@@ -9,14 +9,16 @@ BARE="${VERSION#v}"
 REPO_URL="https://github.com/adarshanand67/Helix-Shell"
 
 patch_sha() {
-    local file="$1" url="$2" key="$3"
-    local sha
-    sha=$(curl -fsSL "$url" | shasum -a 256 | awk '{print $1}')
-    [ -z "$sha" ] && { echo "Failed to fetch $url"; exit 1; }
-    # Replace sha256 :no_check placeholder with real hash for the given arch/key
-    sed -i.bak "s|sha256 :no_check.*# $key|sha256 \"$sha\" # $key|g" "$file"
-    rm -f "$file.bak"
-    echo "  $key: $sha"
+	local file="$1" url="$2" key="$3"
+	local sha
+	sha=$(curl -fsSL "$url" | shasum -a 256 | awk '{print $1}')
+	[ -z "$sha" ] && {
+		echo "Failed to fetch $url"; exit 1
+	}
+	# Replace sha256 :no_check placeholder with real hash for the given arch/key
+	sed -i.bak "s|sha256 :no_check.*# $key|sha256 \"$sha\" # $key|g" "$file"
+	rm -f "$file.bak"
+	echo "  $key: $sha"
 }
 
 echo "Updating to $VERSION..."
@@ -26,9 +28,9 @@ F_SRC="Formula/helix-shell.rb"
 TARBALL_URL="${REPO_URL}/archive/refs/tags/${VERSION}.tar.gz"
 SRC_SHA=$(curl -fsSL "$TARBALL_URL" | shasum -a 256 | awk '{print $1}')
 sed -i.bak \
-    -e "s|url \".*archive/refs/tags/.*\"|url \"${TARBALL_URL}\"|" \
-    -e "s|sha256 \"[a-f0-9]*\"|sha256 \"${SRC_SHA}\"|" \
-    "$F_SRC"
+	-e "s|url \".*archive/refs/tags/.*\"|url \"${TARBALL_URL}\"|" \
+	-e "s|sha256 \"[a-f0-9]*\"|sha256 \"${SRC_SHA}\"|" \
+	"$F_SRC"
 rm -f "$F_SRC.bak"
 echo "helix-shell.rb (source): $SRC_SHA"
 

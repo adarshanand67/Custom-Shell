@@ -34,6 +34,7 @@ brew install helix-shell
 ```
 
 Verify:
+
 ```bash
 helix --version   # or just: helix
 ```
@@ -42,12 +43,12 @@ helix --version   # or just: helix
 
 **Prerequisites:**
 
-| Tool | macOS | Ubuntu/Debian |
-|---|---|---|
-| C++23 compiler | `brew install llvm` or Xcode | `sudo apt install g++` |
-| CMake ≥ 3.20 | `brew install cmake` | `sudo apt install cmake` |
-| readline | `brew install readline` | `sudo apt install libreadline-dev` |
-| CppUnit (tests) | `brew install cppunit` | `sudo apt install libcppunit-dev` |
+| Tool            | macOS                        | Ubuntu/Debian                      |
+| --------------- | ---------------------------- | ---------------------------------- |
+| C++23 compiler  | `brew install llvm` or Xcode | `sudo apt install g++`             |
+| CMake ≥ 3.20    | `brew install cmake`         | `sudo apt install cmake`           |
+| readline        | `brew install readline`      | `sudo apt install libreadline-dev` |
+| CppUnit (tests) | `brew install cppunit`       | `sudo apt install libcppunit-dev`  |
 
 ```bash
 git clone https://github.com/adarshanand67/Helix-Shell.git
@@ -65,6 +66,7 @@ docker run -it --rm adarshanand67/helixshell:latest
 ```
 
 With persistent workspace:
+
 ```bash
 docker run -it --rm \
   -v $(pwd):/home/shelluser/workspace \
@@ -89,15 +91,16 @@ Type `help` to see all built-in commands. Type `exit` or press `Ctrl+D` to quit.
 
 Helix works with any major AI provider. Set whichever key you have — it auto-detects:
 
-| Provider | Env var | Default model | Cost |
-|---|---|---|---|
-| **Anthropic** | `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` | ~$0.001/query |
-| **OpenAI** | `OPENAI_API_KEY` | `gpt-4o-mini` | ~$0.001/query |
-| **Google** | `GOOGLE_API_KEY` or `GEMINI_API_KEY` | `gemini-2.0-flash` | free tier available |
-| **Groq** | `GROQ_API_KEY` | `llama3-8b-8192` | free tier available |
-| **Ollama** | *(no key)* | `llama3` | free, local |
+| Provider      | Env var                              | Default model               | Cost                |
+| ------------- | ------------------------------------ | --------------------------- | ------------------- |
+| **Anthropic** | `ANTHROPIC_API_KEY`                  | `claude-haiku-4-5-20251001` | ~$0.001/query       |
+| **OpenAI**    | `OPENAI_API_KEY`                     | `gpt-4o-mini`               | ~$0.001/query       |
+| **Google**    | `GOOGLE_API_KEY` or `GEMINI_API_KEY` | `gemini-2.0-flash`          | free tier available |
+| **Groq**      | `GROQ_API_KEY`                       | `llama3-8b-8192`            | free tier available |
+| **Ollama**    | _(no key)_                           | `llama3`                    | free, local         |
 
 **Quick start — pick any one:**
+
 ```bash
 # Add to ~/.helixrc to persist
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -109,12 +112,14 @@ export GROQ_API_KEY=gsk_...     # free tier at console.groq.com
 ```
 
 **Override provider or model:**
+
 ```bash
 export HELIX_AI_PROVIDER=groq
 export HELIX_AI_MODEL=llama3-70b
 ```
 
 **Test it:**
+
 ```bash
 ai list all files larger than 100MB
 # → find . -size +100M -type f
@@ -153,45 +158,46 @@ Any valid Helix commands work — `cd`, `export`, `alias`, pipelines, etc.
 ## Prompt
 
 The prompt shows:
+
 ```
 ✓ user@host ~/current/dir on ± branch-name ● ● took 3s
 ❯
 ```
 
-| Symbol | Meaning |
-|---|---|
-| `✓` green | Last command succeeded (exit code 0) |
-| `✗(1)` red | Last command failed (shows exit code) |
-| `±` | You're in a git repository |
-| `branch-name` | Current git branch (or short hash if detached HEAD) |
-| `●` green | Staged changes |
-| `●` orange | Unstaged changes |
-| `●` gray | Untracked files |
-| `took Ns` | Last command took ≥ 2s — only shown for slow commands |
+| Symbol        | Meaning                                               |
+| ------------- | ----------------------------------------------------- |
+| `✓` green     | Last command succeeded (exit code 0)                  |
+| `✗(1)` red    | Last command failed (shows exit code)                 |
+| `±`           | You're in a git repository                            |
+| `branch-name` | Current git branch (or short hash if detached HEAD)   |
+| `●` green     | Staged changes                                        |
+| `●` orange    | Unstaged changes                                      |
+| `●` gray      | Untracked files                                       |
+| `took Ns`     | Last command took ≥ 2s — only shown for slow commands |
 
 ---
 
 ## Builtins Reference
 
-| Command | Usage | Description |
-|---|---|---|
-| `cd` | `cd [dir]` | Change directory. `cd -` goes to previous dir, `cd` goes home |
-| `pwd` | `pwd` | Print working directory |
-| `echo` | `echo [-n] [args]` | Print arguments. `-n` suppresses newline |
-| `export` | `export VAR=val` | Set environment variable. `export` alone lists all |
-| `unset` | `unset VAR` | Remove environment variable |
-| `alias` | `alias [name=val]` | Define or list aliases |
-| `unalias` | `unalias [-a] name` | Remove alias. `-a` removes all |
-| `source` | `source file` or `. file` | Execute commands from a file in current shell context |
-| `which` | `which cmd` | Show where a command resolves (path, alias, or builtin) |
-| `type` | `type name` | Show what a name is (alias / builtin / external) |
-| `history` | `history` | Show command history with numbers |
-| `jobs` | `jobs` | List background jobs |
-| `fg` | `fg <id>` | Bring background job to foreground |
-| `bg` | `bg <id>` | Resume stopped job in background |
-| `exit` | `exit [code]` | Exit the shell. Returns code to parent |
-| `help` | `help` | Show all commands |
-| `ai` | `ai <query>` | AI assistant — see below |
+| Command   | Usage                     | Description                                                   |
+| --------- | ------------------------- | ------------------------------------------------------------- |
+| `cd`      | `cd [dir]`                | Change directory. `cd -` goes to previous dir, `cd` goes home |
+| `pwd`     | `pwd`                     | Print working directory                                       |
+| `echo`    | `echo [-n] [args]`        | Print arguments. `-n` suppresses newline                      |
+| `export`  | `export VAR=val`          | Set environment variable. `export` alone lists all            |
+| `unset`   | `unset VAR`               | Remove environment variable                                   |
+| `alias`   | `alias [name=val]`        | Define or list aliases                                        |
+| `unalias` | `unalias [-a] name`       | Remove alias. `-a` removes all                                |
+| `source`  | `source file` or `. file` | Execute commands from a file in current shell context         |
+| `which`   | `which cmd`               | Show where a command resolves (path, alias, or builtin)       |
+| `type`    | `type name`               | Show what a name is (alias / builtin / external)              |
+| `history` | `history`                 | Show command history with numbers                             |
+| `jobs`    | `jobs`                    | List background jobs                                          |
+| `fg`      | `fg <id>`                 | Bring background job to foreground                            |
+| `bg`      | `bg <id>`                 | Resume stopped job in background                              |
+| `exit`    | `exit [code]`             | Exit the shell. Returns code to parent                        |
+| `help`    | `help`                    | Show all commands                                             |
+| `ai`      | `ai <query>`              | AI assistant — see below                                      |
 
 ---
 
@@ -246,6 +252,7 @@ ai run compress all logs older than 7 days
 ## Job Control
 
 Run a command in the background:
+
 ```bash
 sleep 30 &          # starts in background, prints PID
 jobs                # list all background jobs
@@ -254,6 +261,7 @@ bg 1                # resume stopped job 1 in background
 ```
 
 Stop a foreground job:
+
 - `Ctrl+Z` — stops (suspends) the job, returns prompt
 - Then use `fg` or `bg` to continue it
 
@@ -283,6 +291,7 @@ unalias -a                  # remove all aliases
 ```
 
 Aliases are expanded before any other processing, so they can contain pipes, redirections, and arguments:
+
 ```bash
 alias glog="git log --oneline --graph --decorate"
 glog                        # works exactly as if you typed the full command
@@ -312,6 +321,7 @@ cat access.log | grep ERROR | sort | uniq -c | sort -rn | head -20
 ```
 
 Operators can be combined:
+
 ```bash
 make clean && make build && make test || echo "build failed"
 ```
@@ -353,16 +363,19 @@ To switch back to zsh/bash at any time: `chsh -s /bin/zsh`.
 ## Docker Usage
 
 **Quick start:**
+
 ```bash
 docker run -it --rm adarshanand67/helixshell:latest
 ```
 
 **Mount your project:**
+
 ```bash
 docker run -it --rm -v $(pwd):/workspace adarshanand67/helixshell:latest
 ```
 
 **Docker Compose:**
+
 ```yaml
 # docker-compose.yml
 services:
@@ -383,6 +396,7 @@ docker compose run shell
 ## Troubleshooting
 
 **readline not found during build**
+
 ```bash
 # macOS
 brew install readline
@@ -394,6 +408,7 @@ sudo apt install libreadline-dev
 ```
 
 **`ai` command says ANTHROPIC_API_KEY not set**
+
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
 # or add to ~/.helixrc for persistence
@@ -406,14 +421,17 @@ Helix traverses parent directories to find `.git`. Make sure you're inside a git
 **Helix is slow on large repos (git status in prompt)**
 
 The prompt runs `git status --porcelain` on every prompt render. In repos with hundreds of thousands of files this can be slow. You can disable the status indicators by setting:
+
 ```bash
 export HELIX_NO_GIT_STATUS=1
 ```
+
 (requires rebuilding from source with this env var check added)
 
 **History not persisting**
 
 Check that `~/.helix_history` is writable:
+
 ```bash
 ls -la ~/.helix_history
 touch ~/.helix_history   # create if missing

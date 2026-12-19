@@ -6,9 +6,9 @@
 set -e
 
 if [ -z "$1" ]; then
-    echo "❌ Error: Version tag required"
-    echo "Usage: $0 v1.0.0"
-    exit 1
+	echo "❌ Error: Version tag required"
+	echo "Usage: $0 v1.0.0"
+	exit 1
 fi
 
 VERSION="$1"
@@ -21,9 +21,9 @@ echo ""
 
 # Check if formula file exists
 if [ ! -f "$FORMULA_FILE" ]; then
-    echo "❌ Error: Formula file not found: $FORMULA_FILE"
-    echo "Are you in the Helix-Shell repository root?"
-    exit 1
+	echo "❌ Error: Formula file not found: $FORMULA_FILE"
+	echo "Are you in the Helix-Shell repository root?"
+	exit 1
 fi
 
 echo "📥 Downloading release tarball..."
@@ -35,9 +35,9 @@ echo "🔐 Calculating SHA256 hash..."
 SHA256=$(curl -sL "$TARBALL_URL" | shasum -a 256 | awk '{print $1}')
 
 if [ -z "$SHA256" ]; then
-    echo "❌ Error: Failed to calculate SHA256"
-    echo "Make sure the release $VERSION exists on GitHub"
-    exit 1
+	echo "❌ Error: Failed to calculate SHA256"
+	echo "Make sure the release $VERSION exists on GitHub"
+	exit 1
 fi
 
 echo "✅ SHA256: $SHA256"
@@ -64,13 +64,13 @@ echo ""
 
 # Audit the formula
 echo "🔍 Auditing formula..."
-if command -v brew &> /dev/null; then
-    brew audit --strict "$FORMULA_FILE" || {
-        echo "⚠️  Warning: Formula audit found issues"
-        echo "Review the output above and fix any problems"
-    }
+if command -v brew &>/dev/null; then
+	brew audit --strict "$FORMULA_FILE" || {
+		echo "⚠️  Warning: Formula audit found issues"
+		echo "Review the output above and fix any problems"
+	}
 else
-    echo "⚠️  Homebrew not found, skipping audit"
+	echo "⚠️  Homebrew not found, skipping audit"
 fi
 
 echo ""

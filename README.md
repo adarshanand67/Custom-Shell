@@ -25,21 +25,21 @@ destructive.
 
 ## What makes Helix different
 
-| | Feature | No other shell has this |
-|---|---|---|
-| **AI assistant** | `ai <description>` → command suggestion | ✓ |
-| **`ai explain`** | Plain-English explanation of any command | ✓ |
-| **`ai fix`** | Paste an error, get a fix suggestion | ✓ |
-| **`ai run`** | Suggest + confirm + execute | ✓ |
-| **Git status in prompt** | Staged ● / dirty ● / untracked ● icons | Most shells need plugins |
-| **Slow command timer** | `took 4s` shown after commands ≥ 2s | Most shells need plugins |
-| **`~/.helixrc`** | Startup config file, no plugin manager needed | ✓ |
-| **Persistent history** | `~/.helix_history` survives restarts + `Ctrl+R` | Standard |
-| **`source` builtin** | Execute a file in current shell context | Standard |
-| **`which` builtin** | Shows alias/builtin/path — no external `which` needed | ✓ |
-| **`type` builtin** | Shows what a name resolves to | ✓ |
-| **`!!` / `!n`** | Repeat last or nth command | Standard |
-| **`&&` / `\|\|`** | Conditional chaining | Standard |
+|                          | Feature                                               | No other shell has this  |
+| ------------------------ | ----------------------------------------------------- | ------------------------ |
+| **AI assistant**         | `ai <description>` → command suggestion               | ✓                        |
+| **`ai explain`**         | Plain-English explanation of any command              | ✓                        |
+| **`ai fix`**             | Paste an error, get a fix suggestion                  | ✓                        |
+| **`ai run`**             | Suggest + confirm + execute                           | ✓                        |
+| **Git status in prompt** | Staged ● / dirty ● / untracked ● icons                | Most shells need plugins |
+| **Slow command timer**   | `took 4s` shown after commands ≥ 2s                   | Most shells need plugins |
+| **`~/.helixrc`**         | Startup config file, no plugin manager needed         | ✓                        |
+| **Persistent history**   | `~/.helix_history` survives restarts + `Ctrl+R`       | Standard                 |
+| **`source` builtin**     | Execute a file in current shell context               | Standard                 |
+| **`which` builtin**      | Shows alias/builtin/path — no external `which` needed | ✓                        |
+| **`type` builtin**       | Shows what a name resolves to                         | ✓                        |
+| **`!!` / `!n`**          | Repeat last or nth command                            | Standard                 |
+| **`&&` / `\|\|`**        | Conditional chaining                                  | Standard                 |
 
 ---
 
@@ -48,34 +48,40 @@ destructive.
 > **Homebrew tap** (`Formula/` and `Casks/`) lives right here in this repo.
 
 **macOS — pre-built binary (fastest, no compiler needed)**
+
 ```bash
 brew tap adarshanand67/helix-shell https://github.com/adarshanand67/Helix-Shell
 brew install helix-shell-bin
 ```
 
 **macOS — GUI .app**
+
 ```bash
 brew tap adarshanand67/helix-shell https://github.com/adarshanand67/Helix-Shell
 brew install --cask helix-shell
 ```
 
 **macOS — build from source**
+
 ```bash
 brew tap adarshanand67/helix-shell https://github.com/adarshanand67/Helix-Shell
 brew install helix-shell
 ```
 
 **Linux / macOS — curl installer**
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/adarshanand67/Helix-Shell/master/scripts/install.sh | bash
 ```
 
 **Docker**
+
 ```bash
 docker run -it --rm adarshanand67/helixshell:latest
 ```
 
 **From source**
+
 ```bash
 git clone https://github.com/adarshanand67/Helix-Shell.git
 cd Helix-Shell
@@ -101,6 +107,7 @@ export GROQ_API_KEY=gsk_...            # Llama3 via Groq (free tier)
 ```
 
 Auto-detection picks the first key found. Override with:
+
 ```bash
 export HELIX_AI_PROVIDER=groq          # force a specific provider
 export HELIX_AI_MODEL=llama3-70b       # override the default model
@@ -136,14 +143,14 @@ ai run delete all .DS_Store files recursively
 ❯
 ```
 
-| | Meaning |
-|---|---|
+|              | Meaning                                                  |
+| ------------ | -------------------------------------------------------- |
 | `✓` / `✗(1)` | Last exit code — green success, red with code on failure |
-| `on ± main` | Git branch (traverses parent dirs automatically) |
-| `●` green | Staged changes |
-| `●` orange | Unstaged changes |
-| `●` gray | Untracked files |
-| `took 3s` | Only shown when last command took ≥ 2 seconds |
+| `on ± main`  | Git branch (traverses parent dirs automatically)         |
+| `●` green    | Staged changes                                           |
+| `●` orange   | Unstaged changes                                         |
+| `●` gray     | Untracked files                                          |
+| `took 3s`    | Only shown when last command took ≥ 2 seconds            |
 
 ---
 

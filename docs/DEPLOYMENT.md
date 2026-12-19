@@ -19,6 +19,7 @@ git push origin v1.0.0
 ```
 
 Then on GitHub:
+
 1. Go to https://github.com/adarshanand67/Helix-Shell/releases
 2. Click "Draft a new release"
 3. Select the tag `v1.0.0`
@@ -26,6 +27,7 @@ Then on GitHub:
 5. Click "Publish release"
 
 GitHub will automatically create a source tarball at:
+
 ```
 https://github.com/adarshanand67/Helix-Shell/archive/refs/tags/v1.0.0.tar.gz
 ```
@@ -120,7 +122,7 @@ git clone https://github.com/adarshanand67/Helix-Shell.git
 cd Helix-Shell
 ./setup.sh
 make build
-sudo make install  # If you create an install target
+sudo make install # If you create an install target
 \`\`\`
 ```
 
@@ -129,12 +131,14 @@ sudo make install  # If you create an install target
 When you release a new version:
 
 1. **Create new tag and release**:
+
    ```bash
    git tag -a v1.1.0 -m "Release v1.1.0 - New features"
    git push origin v1.1.0
    ```
 
 2. **Update the formula**:
+
    ```bash
    cd ~/Documents/homebrew-helix-shell
 
@@ -198,6 +202,7 @@ brew install --verbose --debug helix-shell
 ### Users can't find the tap
 
 Make sure:
+
 - Repository is public
 - Repository name is `homebrew-<name>`
 - Formula file is in `Formula/` directory

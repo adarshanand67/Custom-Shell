@@ -10,93 +10,93 @@ echo ""
 
 # Detect OS
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    echo "📍 Detected: macOS"
+	echo "📍 Detected: macOS"
 
-    # Check for Homebrew
-    if ! command -v brew &> /dev/null; then
-        echo "❌ Homebrew not found!"
-        echo "   Install from: https://brew.sh"
-        exit 1
-    fi
+	# Check for Homebrew
+	if ! command -v brew &>/dev/null; then
+		echo "❌ Homebrew not found!"
+		echo "   Install from: https://brew.sh"
+		exit 1
+	fi
 
-    echo "✅ Homebrew found"
+	echo "✅ Homebrew found"
 
-    # Install dependencies
-    echo ""
-    echo "📦 Installing dependencies..."
+	# Install dependencies
+	echo ""
+	echo "📦 Installing dependencies..."
 
-    DEPS=("cmake" "pkg-config" "cppunit" "readline")
+	DEPS=("cmake" "pkg-config" "cppunit" "readline")
 
-    for dep in "${DEPS[@]}"; do
-        if brew list "$dep" &>/dev/null; then
-            echo "   ✅ $dep already installed"
-        else
-            echo "   📥 Installing $dep..."
-            brew install "$dep"
-        fi
-    done
+	for dep in "${DEPS[@]}"; do
+		if brew list "$dep" &>/dev/null; then
+			echo "   ✅ $dep already installed"
+		else
+			echo "   📥 Installing $dep..."
+			brew install "$dep"
+		fi
+	done
 
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    echo "📍 Detected: Linux"
+	echo "📍 Detected: Linux"
 
-    # Check for apt (Debian/Ubuntu)
-    if command -v apt-get &> /dev/null; then
-        echo "📦 Installing dependencies via apt..."
-        sudo apt-get update
-        sudo apt-get install -y cmake build-essential pkg-config libcppunit-dev libreadline-dev
-    # Check for yum (RedHat/CentOS)
-    elif command -v yum &> /dev/null; then
-        echo "📦 Installing dependencies via yum..."
-        sudo yum install -y cmake gcc-c++ make pkg-config cppunit-devel readline-devel
-    else
-        echo "❌ Unsupported package manager"
-        echo "   Please install manually: pkg-config, cppunit"
-        exit 1
-    fi
+	# Check for apt (Debian/Ubuntu)
+	if command -v apt-get &>/dev/null; then
+		echo "📦 Installing dependencies via apt..."
+		sudo apt-get update
+		sudo apt-get install -y cmake build-essential pkg-config libcppunit-dev libreadline-dev
+	# Check for yum (RedHat/CentOS)
+	elif command -v yum &>/dev/null; then
+		echo "📦 Installing dependencies via yum..."
+		sudo yum install -y cmake gcc-c++ make pkg-config cppunit-devel readline-devel
+	else
+		echo "❌ Unsupported package manager"
+		echo "   Please install manually: pkg-config, cppunit"
+		exit 1
+	fi
 
 else
-    echo "❌ Unsupported operating system: $OSTYPE"
-    exit 1
+	echo "❌ Unsupported operating system: $OSTYPE"
+	exit 1
 fi
 
 # Verify installations
 echo ""
 echo "🔍 Verifying installations..."
 
-if command -v pkg-config &> /dev/null; then
-    echo "   ✅ pkg-config: $(pkg-config --version)"
+if command -v pkg-config &>/dev/null; then
+	echo "   ✅ pkg-config: $(pkg-config --version)"
 else
-    echo "   ❌ pkg-config not found"
-    exit 1
+	echo "   ❌ pkg-config not found"
+	exit 1
 fi
 
 if pkg-config --exists cppunit; then
-    echo "   ✅ CppUnit: $(pkg-config --modversion cppunit)"
+	echo "   ✅ CppUnit: $(pkg-config --modversion cppunit)"
 else
-    echo "   ❌ CppUnit not found via pkg-config"
-    exit 1
+	echo "   ❌ CppUnit not found via pkg-config"
+	exit 1
 fi
 
 # Setup Git hooks
 echo ""
 echo "🪝 Setting up Git hooks..."
 if [ -f "scripts/setup-hooks.sh" ]; then
-    chmod +x scripts/setup-hooks.sh
-    ./scripts/setup-hooks.sh
+	chmod +x scripts/setup-hooks.sh
+	./scripts/setup-hooks.sh
 else
-    echo "   ⚠️  Git hooks setup script not found"
-    echo "   Skipping hooks installation"
+	echo "   ⚠️  Git hooks setup script not found"
+	echo "   Skipping hooks installation"
 fi
 
 # Test build
 echo ""
 echo "🔨 Testing build..."
-if make build > /dev/null 2>&1; then
-    echo "   ✅ Build test successful"
-    make clean > /dev/null 2>&1
+if make build >/dev/null 2>&1; then
+	echo "   ✅ Build test successful"
+	make clean >/dev/null 2>&1
 else
-    echo "   ⚠️  Build test failed"
-    echo "   This may be expected if source files are incomplete"
+	echo "   ⚠️  Build test failed"
+	echo "   This may be expected if source files are incomplete"
 fi
 
 echo ""

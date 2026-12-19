@@ -66,6 +66,7 @@ docker run -it --rm helixshell:latest
 ```
 
 Flags explained:
+
 - `-it` - Interactive terminal
 - `--rm` - Remove container after exit
 - `helixshell:latest` - Image to run
@@ -130,11 +131,13 @@ docker push adarshanand67/helixshell:v1.0.0
 ### Automated Publish (CI/CD):
 
 The GitHub Actions workflow automatically:
+
 - Builds on every push
 - Publishes to Docker Hub on version tags (`v*`)
 - Creates multi-platform images (amd64/arm64)
 
 To trigger:
+
 ```bash
 git tag -a v1.0.1 -m "Release v1.0.1"
 git push --no-verify origin v1.0.1
@@ -147,6 +150,7 @@ git push --no-verify origin v1.0.1
 **Error:** `Cannot connect to the Docker daemon`
 
 **Fix:** Start Docker Desktop or Docker daemon:
+
 ```bash
 # macOS
 open -a Docker
@@ -158,6 +162,7 @@ sudo systemctl start docker
 ### Image too large
 
 The multi-stage build should produce ~200MB images. If larger:
+
 ```bash
 # Check image size
 docker images helixshell
@@ -169,6 +174,7 @@ docker build --no-cache -t helixshell .
 ### Colors not displaying
 
 **Fix:** Ensure TERM is set:
+
 ```bash
 docker run -it --rm -e TERM=xterm-256color helixshell
 ```
@@ -176,6 +182,7 @@ docker run -it --rm -e TERM=xterm-256color helixshell
 ### Permission denied
 
 **Fix:** Ensure you're using the non-root user:
+
 ```bash
 docker run --rm helixshell id
 # Should show: uid=1000(shelluser) gid=1000(shelluser)
@@ -184,6 +191,7 @@ docker run --rm helixshell id
 ## 📚 Full Documentation
 
 See [docs/DOCKER.md](docs/DOCKER.md) for:
+
 - Advanced usage
 - Multi-platform builds
 - CI/CD integration

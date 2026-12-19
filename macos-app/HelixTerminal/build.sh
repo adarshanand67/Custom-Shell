@@ -17,31 +17,31 @@ FLAGS="-O -whole-module-optimization"
 
 echo "Compiling HelixTerminal..."
 swiftc $FLAGS \
-    -sdk "$(xcrun --show-sdk-path)" \
-    -target arm64-apple-macosx12.0 \
-    -framework AppKit \
-    -framework Foundation \
-    Sources/main.swift \
-    Sources/TerminalController.swift \
-    -o "$MACOS/helix-terminal"
+	-sdk "$(xcrun --show-sdk-path)" \
+	-target arm64-apple-macosx12.0 \
+	-framework AppKit \
+	-framework Foundation \
+	Sources/main.swift \
+	Sources/TerminalController.swift \
+	-o "$MACOS/helix-terminal"
 
 # Copy the helix binary into the bundle
 HELIX_BIN="$SCRIPT_DIR/../../build/helix"
 if [ -f "$HELIX_BIN" ]; then
-    cp "$HELIX_BIN" "$MACOS/helix"
-    chmod +x "$MACOS/helix"
-    xattr -dr com.apple.quarantine "$MACOS/helix" 2>/dev/null || true
-    codesign --force --sign - "$MACOS/helix" 2>/dev/null || true
+	cp "$HELIX_BIN" "$MACOS/helix"
+	chmod +x "$MACOS/helix"
+	xattr -dr com.apple.quarantine "$MACOS/helix" 2>/dev/null || true
+	codesign --force --sign - "$MACOS/helix" 2>/dev/null || true
 fi
 
 # Copy resources
 cp -f "$SCRIPT_DIR/../icon.iconset/icon_512x512@2x.png" "$RESOURCES/" 2>/dev/null || true
 if [ -f "$SCRIPT_DIR/../HelixShell.app/Contents/Resources/AppIcon.icns" ]; then
-    cp "$SCRIPT_DIR/../HelixShell.app/Contents/Resources/AppIcon.icns" "$RESOURCES/AppIcon.icns"
+	cp "$SCRIPT_DIR/../HelixShell.app/Contents/Resources/AppIcon.icns" "$RESOURCES/AppIcon.icns"
 fi
 
 # Write Info.plist
-cat > "$CONTENTS/Info.plist" << 'EOF'
+cat >"$CONTENTS/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">

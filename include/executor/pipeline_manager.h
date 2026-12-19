@@ -3,10 +3,10 @@
 
 #include "executor/interfaces.h"
 #include "types.h"
-#include <vector>
-#include <utility>
 #include <functional>
 #include <sys/types.h>
+#include <utility>
+#include <vector>
 
 namespace helix {
 
@@ -20,25 +20,25 @@ namespace helix {
 // - Return exit status of last command
 class PipelineManager : public IPipelineManager {
 public:
-    PipelineManager() = default;
-    ~PipelineManager() override = default;
+  PipelineManager() = default;
+  ~PipelineManager() override = default;
 
-    // Execute a pipeline of commands
-    // The executor_func is called for each command in the pipeline
-    // Returns exit status of the last command
-    int executePipeline(
-        const ParsedCommand& cmd,
-        std::function<void(const Command&)> executor_func) override;
+  // Execute a pipeline of commands
+  // The executor_func is called for each command in the pipeline
+  // Returns exit status of the last command
+  int executePipeline(
+      const ParsedCommand &cmd,
+      std::function<void(const Command &)> executor_func) override;
 
 private:
-    // Create pipes for pipeline
-    std::vector<std::pair<int, int>> createPipes(size_t count);
+  // Create pipes for pipeline
+  std::vector<std::pair<int, int>> createPipes(size_t count);
 
-    // Clean up all pipes
-    void cleanupPipes(std::vector<std::pair<int, int>>& pipes);
+  // Clean up all pipes
+  void cleanupPipes(std::vector<std::pair<int, int>> &pipes);
 
-    // Wait for all child processes and return exit status of last command
-    int waitForPipeline(const std::vector<pid_t>& pids);
+  // Wait for all child processes and return exit status of last command
+  int waitForPipeline(const std::vector<pid_t> &pids);
 };
 
 } // namespace helix

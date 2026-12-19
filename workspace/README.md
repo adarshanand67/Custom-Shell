@@ -9,4 +9,3 @@ Files created here will persist across container restarts.
 ```bash
 docker run -it --rm -v $(pwd)/workspace:/home/shelluser/workspace helixshell:latest
 ```
-

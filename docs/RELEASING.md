@@ -16,6 +16,7 @@ This document describes how to create a new release of Helix Shell.
 This method builds binaries for all platforms (Linux, macOS, Windows) automatically.
 
 1. **Tag and push the version:**
+
    ```bash
    git tag v1.2.0
    git push origin v1.2.0
@@ -38,6 +39,7 @@ This method builds binaries for all platforms (Linux, macOS, Windows) automatica
 Use this for quick macOS-only releases or testing.
 
 1. **Run the release script:**
+
    ```bash
    ./scripts/create-release.sh v1.2.0
    ```
@@ -62,6 +64,7 @@ Follow [Semantic Versioning](https://semver.org/):
 - **Patch** (v1.0.**1**): Bug fixes, minor improvements
 
 Examples:
+
 - `v1.0.0` - Initial stable release
 - `v1.1.0` - Added new job control features
 - `v1.1.1` - Fixed bug in signal handling
@@ -217,5 +220,6 @@ When manually creating release notes, use this template:
 ## Support
 
 For questions or issues with the release process:
+
 - Open an issue: https://github.com/adarshanand67/Helix-Shell/issues
 - Contact: [your contact info]

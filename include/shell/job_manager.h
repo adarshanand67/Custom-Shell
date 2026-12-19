@@ -16,40 +16,40 @@ namespace helix {
 // - Print job status
 class JobManager : public IJobManager {
 public:
-    JobManager() = default;
-    ~JobManager() override = default;
+  JobManager() = default;
+  ~JobManager() override = default;
 
-    // Add a new job
-    void addJob(int pid, const std::string& command) override;
+  // Add a new job
+  void addJob(int pid, const std::string &command) override;
 
-    // Remove a job
-    void removeJob(int job_id) override;
+  // Remove a job
+  void removeJob(int job_id) override;
 
-    // Print all jobs
-    void printJobs() const override;
+  // Print all jobs
+  void printJobs() const override;
 
-    // Bring a job to foreground
-    void bringToForeground(int job_id) override;
+  // Bring a job to foreground
+  void bringToForeground(int job_id) override;
 
-    // Resume a job in background
-    void resumeInBackground(int job_id) override;
+  // Resume a job in background
+  void resumeInBackground(int job_id) override;
 
-    // Get jobs map (for direct access)
-    const std::map<int, Job>& getJobs() const override { return jobs; }
+  // Get jobs map (for direct access)
+  const std::map<int, Job> &getJobs() const override { return jobs; }
 
-    // Update job status based on PID (for SIGCHLD handler)
-    void updateJobStatus(pid_t pid, JobStatus status);
+  // Update job status based on PID (for SIGCHLD handler)
+  void updateJobStatus(pid_t pid, JobStatus status);
 
-    // Check and reap completed jobs (called from signal handler)
-    void checkCompletedJobs();
+  // Check and reap completed jobs (called from signal handler)
+  void checkCompletedJobs();
 
-    // Print notifications for completed jobs and clean them up
-    // This should be called from the main loop (not signal handler)
-    void printAndCleanCompletedJobs();
+  // Print notifications for completed jobs and clean them up
+  // This should be called from the main loop (not signal handler)
+  void printAndCleanCompletedJobs();
 
 private:
-    std::map<int, Job> jobs;
-    int next_job_id = 1;
+  std::map<int, Job> jobs;
+  int next_job_id = 1;
 };
 
 } // namespace helix

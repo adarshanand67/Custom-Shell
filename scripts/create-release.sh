@@ -8,33 +8,33 @@ set -e
 VERSION=$1
 
 if [ -z "$VERSION" ]; then
-    echo "Error: Version argument required"
-    echo "Usage: $0 <version>"
-    echo "Example: $0 v1.2.0"
-    exit 1
+	echo "Error: Version argument required"
+	echo "Usage: $0 <version>"
+	echo "Example: $0 v1.2.0"
+	exit 1
 fi
 
 # Validate version format (vX.Y.Z)
 if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "Error: Version must be in format vX.Y.Z (e.g., v1.2.0)"
-    exit 1
+	echo "Error: Version must be in format vX.Y.Z (e.g., v1.2.0)"
+	exit 1
 fi
 
 echo "Creating release for version: $VERSION"
 
 # Check if gh CLI is installed
-if ! command -v gh &> /dev/null; then
-    echo "Error: GitHub CLI (gh) not found. Install it first:"
-    echo "  macOS: brew install gh"
-    echo "  Linux: https://github.com/cli/cli/blob/trunk/docs/install_linux.md"
-    exit 1
+if ! command -v gh &>/dev/null; then
+	echo "Error: GitHub CLI (gh) not found. Install it first:"
+	echo "  macOS: brew install gh"
+	echo "  Linux: https://github.com/cli/cli/blob/trunk/docs/install_linux.md"
+	exit 1
 fi
 
 # Check if authenticated
-if ! gh auth status &> /dev/null; then
-    echo "Error: Not authenticated with GitHub CLI"
-    echo "Run: gh auth login"
-    exit 1
+if ! gh auth status &>/dev/null; then
+	echo "Error: Not authenticated with GitHub CLI"
+	echo "Run: gh auth login"
+	exit 1
 fi
 
 # Create build directory for binaries
@@ -64,9 +64,9 @@ chmod +x "${RELEASE_DIR}/helix-macos-x86_64"
 # Create universal binary for macOS
 echo "  → Creating universal macOS binary..."
 lipo -create \
-    "${RELEASE_DIR}/helix-macos-arm64" \
-    "${RELEASE_DIR}/helix-macos-x86_64" \
-    -output "${RELEASE_DIR}/helix-macos-universal"
+	"${RELEASE_DIR}/helix-macos-arm64" \
+	"${RELEASE_DIR}/helix-macos-x86_64" \
+	-output "${RELEASE_DIR}/helix-macos-universal"
 chmod +x "${RELEASE_DIR}/helix-macos-universal"
 
 # Note: Linux and Windows builds would typically be done in CI/CD
@@ -86,7 +86,7 @@ cd ..
 RELEASE_NOTES_FILE="${RELEASE_DIR}/release-notes.md"
 echo "Generating release notes..."
 
-cat > "$RELEASE_NOTES_FILE" <<EOF
+cat >"$RELEASE_NOTES_FILE" <<EOF
 # Helix Shell ${VERSION}
 
 ## Installation
@@ -151,11 +151,11 @@ echo ""
 echo "Creating GitHub release..."
 
 gh release create "$VERSION" \
-    --title "Helix Shell ${VERSION}" \
-    --notes-file "$RELEASE_NOTES_FILE" \
-    "${RELEASE_DIR}/helix-${VERSION}-macos-arm64.tar.gz#macOS (ARM64)" \
-    "${RELEASE_DIR}/helix-${VERSION}-macos-x86_64.tar.gz#macOS (Intel x86_64)" \
-    "${RELEASE_DIR}/helix-${VERSION}-macos-universal.tar.gz#macOS (Universal Binary)"
+	--title "Helix Shell ${VERSION}" \
+	--notes-file "$RELEASE_NOTES_FILE" \
+	"${RELEASE_DIR}/helix-${VERSION}-macos-arm64.tar.gz#macOS (ARM64)" \
+	"${RELEASE_DIR}/helix-${VERSION}-macos-x86_64.tar.gz#macOS (Intel x86_64)" \
+	"${RELEASE_DIR}/helix-${VERSION}-macos-universal.tar.gz#macOS (Universal Binary)"
 
 echo ""
 echo "✓ Release ${VERSION} created successfully!"
@@ -173,6 +173,6 @@ echo ""
 read -p "Clean up build directory? (y/n) " -n 1 -r
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
-    rm -rf "$RELEASE_DIR" build
-    echo "✓ Cleaned up temporary files"
+	rm -rf "$RELEASE_DIR" build
+	echo "✓ Cleaned up temporary files"
 fi

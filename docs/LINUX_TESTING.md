@@ -41,16 +41,19 @@ pkg-config --version
 ### Other Linux Distributions
 
 **Fedora/RHEL/CentOS:**
+
 ```bash
 sudo dnf install -y gcc-c++ cmake pkg-config cppunit-devel readline-devel git
 ```
 
 **Arch Linux:**
+
 ```bash
 sudo pacman -S base-devel cmake pkg-config cppunit readline git
 ```
 
 **Alpine Linux:**
+
 ```bash
 sudo apk add build-base cmake pkgconfig cppunit-dev readline-dev git
 ```
@@ -506,51 +509,51 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ubuntu-version: ['20.04', '22.04', '24.04']
+        ubuntu-version: ["20.04", "22.04", "24.04"]
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-    - name: Install dependencies
-      run: |
-        sudo apt update
-        sudo apt install -y build-essential cmake pkg-config libcppunit-dev libreadline-dev
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y build-essential cmake pkg-config libcppunit-dev libreadline-dev
 
-    - name: Build
-      run: |
-        mkdir build && cd build
-        cmake ..
-        make -j$(nproc)
+      - name: Build
+        run: |
+          mkdir build && cd build
+          cmake ..
+          make -j$(nproc)
 
-    - name: Run tests
-      run: |
-        cd build
-        ./hsh_tests
+      - name: Run tests
+        run: |
+          cd build
+          ./hsh_tests
 
-    - name: Run with Valgrind
-      run: |
-        sudo apt install -y valgrind
-        cd build
-        valgrind --leak-check=full --error-exitcode=1 ./hsh_tests
+      - name: Run with Valgrind
+        run: |
+          sudo apt install -y valgrind
+          cd build
+          valgrind --leak-check=full --error-exitcode=1 ./hsh_tests
 
   test-debian:
     runs-on: ubuntu-latest
     container: debian:bookworm
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-    - name: Install dependencies
-      run: |
-        apt update
-        apt install -y build-essential cmake pkg-config libcppunit-dev libreadline-dev
+      - name: Install dependencies
+        run: |
+          apt update
+          apt install -y build-essential cmake pkg-config libcppunit-dev libreadline-dev
 
-    - name: Build and test
-      run: |
-        mkdir build && cd build
-        cmake ..
-        make -j$(nproc)
-        ./hsh_tests
+      - name: Build and test
+        run: |
+          mkdir build && cd build
+          cmake ..
+          make -j$(nproc)
+          ./hsh_tests
 ```
 
 ## Troubleshooting
@@ -558,6 +561,7 @@ jobs:
 ### Issue: "command not found: helix"
 
 **Solution:**
+
 ```bash
 # Check if installed
 which helix
@@ -570,6 +574,7 @@ source ~/.bashrc
 ### Issue: Build fails with C++23 errors
 
 **Solution:**
+
 ```bash
 # Check GCC version (need GCC 11+)
 gcc --version
@@ -583,6 +588,7 @@ export CXX=g++-11
 ### Issue: Missing libreadline
 
 **Solution:**
+
 ```bash
 sudo apt install libreadline-dev libreadline8
 ```
@@ -590,6 +596,7 @@ sudo apt install libreadline-dev libreadline8
 ### Issue: CMake version too old
 
 **Solution:**
+
 ```bash
 # Remove old cmake
 sudo apt remove cmake
@@ -604,18 +611,22 @@ sudo apt install cmake
 ## Distribution-Specific Notes
 
 ### Ubuntu 20.04 (Focal)
+
 - Requires GCC 11+ from PPA
 - May need newer CMake from Kitware
 
 ### Ubuntu 22.04 (Jammy)
+
 - Works out of the box with default packages
 - Recommended for development
 
 ### Debian 11 (Bullseye)
+
 - Requires GCC 11+ from backports
 - Install: `sudo apt install -t bullseye-backports g++-11`
 
 ### Debian 12 (Bookworm)
+
 - Full support with default packages
 - Recommended for production
 
@@ -649,6 +660,7 @@ time bash -c "cat large_file.txt | grep pattern | sort | uniq > output.txt"
 ## Support
 
 For Linux-specific issues:
+
 - File bug reports: https://github.com/adarshanand67/Helix-Shell/issues
 - Tag with `linux`, `debian`, or `ubuntu` labels
 - Include output of `uname -a` and `lsb_release -a`

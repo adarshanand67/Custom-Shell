@@ -172,6 +172,7 @@ The Dockerfile uses multi-stage builds:
 2. **Runtime Stage**: Minimal runtime environment with only necessary libraries
 
 Benefits:
+
 - Smaller final image (~200MB vs ~1GB)
 - No build tools in production image
 - Improved security (fewer attack surfaces)
@@ -340,6 +341,7 @@ jobs:
 ### Layer Caching
 
 The Dockerfile is optimized for layer caching:
+
 1. Dependencies installed first (rarely change)
 2. Source code copied last (frequently changes)
 
@@ -357,6 +359,7 @@ A: Yes, the image sets `SHELL=/usr/local/bin/helix` by default.
 
 **Q: How do I persist command history?**
 A: Mount a volume for the home directory:
+
 ```bash
 docker run -it -v helix-home:/home/shelluser helixshell:latest
 ```

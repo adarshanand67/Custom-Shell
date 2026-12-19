@@ -4,11 +4,11 @@
 #include "../include/types.h"
 #include <cppunit/TestAssert.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <cstdio>
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <sstream>
-#include <fstream>
-#include <cstdio>
 #include <unistd.h>
 
 // Unit tests for the Executor class specifically
@@ -58,7 +58,8 @@ private:
   std::unique_ptr<helix::Parser> parser;
 
   // Test utilities
-  void assertCommandExitCode(const std::string& command_str, int expected_exit_code) {
+  void assertCommandExitCode(const std::string &command_str,
+                             int expected_exit_code) {
     auto tokens = tokenizer->tokenize(command_str);
     auto parsed_cmd = parser->parse(tokens);
     int actual_exit_code = executor->execute(parsed_cmd);
@@ -66,10 +67,11 @@ private:
   }
 
   // Create a temporary file with content
-  std::string createTempFile(const std::string& content) {
+  std::string createTempFile(const std::string &content) {
     char temp_filename[] = "/tmp/test_executor_XXXXXX";
     int fd = mkstemp(temp_filename);
-    if (fd == -1) return "";
+    if (fd == -1)
+      return "";
 
     if (write(fd, content.c_str(), content.size()) == -1) {
       close(fd);
@@ -81,7 +83,7 @@ private:
   }
 
   // Clean up temp file
-  void cleanupTempFile(const std::string& filename) {
+  void cleanupTempFile(const std::string &filename) {
     if (!filename.empty()) {
       unlink(filename.c_str());
     }
@@ -111,8 +113,8 @@ public:
 
   void testExecutorDestructor() {
     // Destructor should restore file descriptors
-    // This is hard to test directly, but we can execute commands after destruction
-    // and verify the executor was properly managed
+    // This is hard to test directly, but we can execute commands after
+    // destruction and verify the executor was properly managed
 
     // Execute a command
     assertCommandExitCode("echo destruct_test", 0);
@@ -150,9 +152,10 @@ public:
     // Test longer pipeline
     assertCommandExitCode("echo test | cat | cat", 0);
 
-    // Test pipeline with different exit codes (last command determines exit code)
+    // Test pipeline with different exit codes (last command determines exit
+    // code)
     assertCommandExitCode("true | true", 0);
-    assertCommandExitCode("false | true", 0);  // Last command (true) succeeds
+    assertCommandExitCode("false | true", 0); // Last command (true) succeeds
 
     // Non-existent command in pipeline
     assertCommandExitCode("echo test | nonexistent", 127);
@@ -222,11 +225,12 @@ public:
     // Verify error was captured (should contain "Command not found" or similar)
     std::ifstream errfile(error_file);
     std::string error_content((std::istreambuf_iterator<char>(errfile)),
-                               std::istreambuf_iterator<char>());
+                              std::istreambuf_iterator<char>());
     CPPUNIT_ASSERT(!error_content.empty());
     // Should contain error message
-    CPPUNIT_ASSERT(error_content.find("Command not found") != std::string::npos ||
-                   error_content.find("nonexistent_command") != std::string::npos);
+    CPPUNIT_ASSERT(
+        error_content.find("Command not found") != std::string::npos ||
+        error_content.find("nonexistent_command") != std::string::npos);
 
     cleanupTempFile(error_file);
   }
@@ -254,8 +258,6 @@ public:
 
     cleanupTempFile(output_file);
   }
-
-
 
   void testBackgroundExecution() {
     // Test that background execution works properly
@@ -293,7 +295,8 @@ public:
       // Expected to possibly fail
     }
     // Note: This test is system-dependent, we just verify it doesn't crash
-    CPPUNIT_ASSERT(exit_code != 42); // Arbitrary success code that shouldn't happen
+    CPPUNIT_ASSERT(exit_code !=
+                   42); // Arbitrary success code that shouldn't happen
   }
 
   void testErrorAppendRedirections() {
@@ -325,13 +328,16 @@ public:
   void testPipelineMultipleCommands() {
     // Test more complex pipelines to improve branch coverage
     assertCommandExitCode("echo test | cat | cat | cat", 0);
-    assertCommandExitCode("true | false | false", 1);  // Last command (false) determines exit code
-    assertCommandExitCode("false | true | false", 1);  // Last command (false) determines exit code
+    assertCommandExitCode("true | false | false",
+                          1); // Last command (false) determines exit code
+    assertCommandExitCode("false | true | false",
+                          1); // Last command (false) determines exit code
   }
 
   void testSignalHandling() {
     // Test commands that commonly exit with signals
-    // This is difficult to reliably trigger in tests, but we can try some approaches
+    // This is difficult to reliably trigger in tests, but we can try some
+    // approaches
 
     // Test a command that should run normally (control)
     assertCommandExitCode("true", 0);
@@ -363,7 +369,8 @@ public:
     std::string output_file = std::string(input_file) + ".out";
     std::string error_file = std::string(input_file) + ".err";
 
-    std::string cmd = "cat < " + input_file + " > " + output_file + " 2> " + error_file;
+    std::string cmd =
+        "cat < " + input_file + " > " + output_file + " 2> " + error_file;
     assertCommandExitCode(cmd, 0);
 
     // Verify files

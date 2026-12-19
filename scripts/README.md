@@ -42,6 +42,7 @@ Runs **before every push** for comprehensive validation:
 ## For Team Members
 
 1. **First time setup**:
+
    ```bash
    git clone <repository>
    cd HelixShell
@@ -55,6 +56,7 @@ Runs **before every push** for comprehensive validation:
 ## Troubleshooting
 
 ### Pre-commit fails on build
+
 ```bash
 # Check what's wrong
 make build
@@ -64,6 +66,7 @@ git commit
 ```
 
 ### Pre-push fails on tests
+
 ```bash
 # Run tests locally to see failures
 make test
@@ -73,6 +76,7 @@ git push
 ```
 
 ### Emergency bypass (use sparingly!)
+
 ```bash
 # Skip hooks only when absolutely necessary
 git commit --no-verify

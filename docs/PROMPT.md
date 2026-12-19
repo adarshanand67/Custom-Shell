@@ -12,14 +12,17 @@ HelixShell features a modern, colorful prompt inspired by popular shells like Fi
 ```
 
 #### Status Indicator
+
 - **✓** (green): Last command succeeded (exit code 0)
 - **✗** (red): Last command failed (non-zero exit code)
 
 #### User & Host
+
 - Displayed in **bright cyan** with bold formatting
 - Format: `user@hostname:`
 
 #### Current Directory
+
 - Displayed in **bright blue**
 - Home directory shown as `~`
 - Long paths intelligently shortened:
@@ -27,48 +30,54 @@ HelixShell features a modern, colorful prompt inspired by popular shells like Fi
   - Example: `/very/long/path/...Documents/project`
 
 #### Git Integration
+
 - Automatically detects if current directory is in a Git repository
 - Shows branch name or commit hash (detached HEAD)
 - Format: `on ± branch-name` in yellow
 - Only displayed when in a Git repository
 
 #### Prompt Character
+
 - **❯** (green): Ready for input
 - Multi-line design for better readability
 
 ### Color Scheme
 
-| Element | Color | Purpose |
-|---------|-------|---------|
-| Status (✓) | Green | Success feedback |
-| Status (✗) | Red | Error feedback |
-| User@Host | Bright Cyan (Bold) | Identity |
-| Directory | Bright Blue | Location |
-| Git Symbol (±) | Bright Magenta | VCS indicator |
-| Git Branch | Yellow | Branch name |
-| Prompt (❯) | Bright Green | Input indicator |
+| Element        | Color              | Purpose          |
+| -------------- | ------------------ | ---------------- |
+| Status (✓)     | Green              | Success feedback |
+| Status (✗)     | Red                | Error feedback   |
+| User@Host      | Bright Cyan (Bold) | Identity         |
+| Directory      | Bright Blue        | Location         |
+| Git Symbol (±) | Bright Magenta     | VCS indicator    |
+| Git Branch     | Yellow             | Branch name      |
+| Prompt (❯)     | Bright Green       | Input indicator  |
 
 ### Examples
 
 **Success in non-Git directory:**
+
 ```
 ✓ alice@macbook ~/Documents
 ❯
 ```
 
 **Error in Git repository:**
+
 ```
 ✗ alice@macbook ~/code/myproject on ± feature-branch
 ❯
 ```
 
 **Long path with Git:**
+
 ```
 ✓ alice@macbook ~/very/long/.../final/directory on ± master
 ❯
 ```
 
 **Detached HEAD state:**
+
 ```
 ✓ alice@macbook ~/project on ± a1b2c3d
 ❯
@@ -81,6 +90,7 @@ HelixShell provides intelligent tab completion for commands and paths.
 ### Command Completion
 
 When typing a command (first token), pressing TAB completes from:
+
 - **Built-in commands**: `cd`, `pwd`, `history`, `exit`, `jobs`, `fg`, `bg`
 - **System commands**: All executables in `$PATH`
 
@@ -100,6 +110,7 @@ When typing a command (first token), pressing TAB completes from:
 ### Path Completion
 
 When typing paths (after the first token), pressing TAB completes from:
+
 - Files and directories in current directory
 - Directories marked with trailing `/`
 - Hidden files (starting with `.`) when explicitly typed
@@ -148,6 +159,7 @@ User can then type more characters and TAB again to narrow down.
 ### Future Enhancements
 
 Planned improvements:
+
 - [ ] Command history-based completion
 - [ ] Smart suggestions (most used commands)
 - [ ] Inline completions (Fish-style)
@@ -160,6 +172,7 @@ Planned improvements:
 ### Prompt Generation
 
 The prompt is generated in `showPrompt()` using ANSI escape codes:
+
 - Color codes defined in `Colors` namespace
 - Git branch detected via `.git/HEAD` file parsing
 - Exit status from `last_exit_status` variable
@@ -197,6 +210,7 @@ namespace Colors {
 ```
 
 Usage:
+
 ```cpp
 std::cout << Colors::GREEN << "Success!" << Colors::RESET << "\n";
 ```
@@ -217,6 +231,7 @@ export NO_COLOR=1
 ### Customizing Prompt
 
 Future versions will support custom prompt formats via:
+
 - Environment variables (`HSH_PROMPT_FORMAT`)
 - Configuration file (`~/.hshrc`)
 - Runtime commands (`prompt set`)
@@ -226,20 +241,21 @@ Future versions will support custom prompt formats via:
 ### Terminal Support
 
 The prompt works best with terminals supporting:
+
 - ✅ 256-color ANSI
 - ✅ Unicode characters (✓, ✗, ❯, ±)
 - ✅ Bold/bright text
 
 ### Tested Terminals
 
-| Terminal | Status | Notes |
-|----------|--------|-------|
-| iTerm2 (macOS) | ✅ Full | All features work |
-| Terminal.app (macOS) | ✅ Full | All features work |
-| GNOME Terminal (Linux) | ✅ Full | All features work |
-| Konsole (Linux) | ✅ Full | All features work |
-| Windows Terminal | ⚠️ Partial | Unicode may vary |
-| PuTTY | ⚠️ Partial | Limited color support |
+| Terminal               | Status     | Notes                 |
+| ---------------------- | ---------- | --------------------- |
+| iTerm2 (macOS)         | ✅ Full    | All features work     |
+| Terminal.app (macOS)   | ✅ Full    | All features work     |
+| GNOME Terminal (Linux) | ✅ Full    | All features work     |
+| Konsole (Linux)        | ✅ Full    | All features work     |
+| Windows Terminal       | ⚠️ Partial | Unicode may vary      |
+| PuTTY                  | ⚠️ Partial | Limited color support |
 
 ## Performance
 

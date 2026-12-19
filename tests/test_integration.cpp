@@ -157,14 +157,16 @@ public:
       // Tokenize
       auto tokens = helix::Tokenizer().tokenize(testCommand);
       CPPUNIT_ASSERT(!tokens.empty());
-      CPPUNIT_ASSERT(tokens.size() >= 2); // Should have at least "echo" and the argument
+      CPPUNIT_ASSERT(tokens.size() >=
+                     2); // Should have at least "echo" and the argument
 
       // Parse
       auto parsedCmd = helix::Parser().parse(tokens);
       CPPUNIT_ASSERT(!parsedCmd.pipeline.commands.empty());
       CPPUNIT_ASSERT(parsedCmd.pipeline.commands[0].args.size() >= 2);
       CPPUNIT_ASSERT(parsedCmd.pipeline.commands[0].args[0] == "echo");
-      CPPUNIT_ASSERT(parsedCmd.pipeline.commands[0].args[1] == "integration test");
+      CPPUNIT_ASSERT(parsedCmd.pipeline.commands[0].args[1] ==
+                     "integration test");
 
       // Execute and check return code
       int exitCode = helix::Executor().execute(parsedCmd);
@@ -175,26 +177,29 @@ public:
 
       std::cout << "Shell command execution test passed\n";
 
-    } catch (const std::exception& e) {
+    } catch (const std::exception &e) {
       std::cout << "Shell command execution test failed: " << e.what() << "\n";
-      CPPUNIT_FAIL("Shell command execution test failed with exception: " + std::string(e.what()));
+      CPPUNIT_FAIL("Shell command execution test failed with exception: " +
+                   std::string(e.what()));
     }
   }
 
   void testSubprocessHandling() {
     // Test subprocess creation and exit code handling
-    // This tests that fork() creates proper subprocesses and exit codes are returned correctly
+    // This tests that fork() creates proper subprocesses and exit codes are
+    // returned correctly
     std::cout << "Subprocess handling test\n";
 
     try {
-      // Test a command that should succeed (assume 'true' exists or use a safe alternative)
+      // Test a command that should succeed (assume 'true' exists or use a safe
+      // alternative)
       const std::string successCommand = "true";
       auto tokens = helix::Tokenizer().tokenize(successCommand);
       auto parsedCmd = helix::Parser().parse(tokens);
 
       // Execute and check exit code
       int exitCode = helix::Executor().execute(parsedCmd);
-      CPPUNIT_ASSERT(exitCode == 0);  // 'true' should return 0
+      CPPUNIT_ASSERT(exitCode == 0); // 'true' should return 0
 
       // Test a command that returns non-zero exit code (assume 'false' exists)
       const std::string failCommand = "false";
@@ -203,16 +208,19 @@ public:
 
       int failExitCode = helix::Executor().execute(failParsedCmd);
       // Note: 'false' should return 1, but we just verify the command ran
-      // (Some systems might not have 'false', so we mainly test that subprocess was created)
-      CPPUNIT_ASSERT(failExitCode >= 0);  // Verify exit code handling works
+      // (Some systems might not have 'false', so we mainly test that subprocess
+      // was created)
+      CPPUNIT_ASSERT(failExitCode >= 0); // Verify exit code handling works
 
       std::cout << "Subprocess handling test passed\n";
 
-    } catch (const std::exception& e) {
+    } catch (const std::exception &e) {
       std::cout << "Subprocess handling test failed: " << e.what() << "\n";
-      // Don't fail the test if the specific commands don't exist - this is an integration test
-      // Just pass as we're testing subprocess functionality, not specific command availability
-      std::cout << "Subprocess functionality test completed (commands may not be available)\n";
+      // Don't fail the test if the specific commands don't exist - this is an
+      // integration test Just pass as we're testing subprocess functionality,
+      // not specific command availability
+      std::cout << "Subprocess functionality test completed (commands may not "
+                   "be available)\n";
     }
   }
 };

@@ -1,6 +1,6 @@
-#include "../include/shell.h"
 #include "../include/executor.h"
 #include "../include/parser.h"
+#include "../include/shell.h"
 #include "../include/tokenizer.h"
 #include <cppunit/TestAssert.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -71,9 +71,7 @@ public:
     try {
       helix::Shell shell;
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("");
-      }, output);
+      captureOutput([&]() { shell.processInputString(""); }, output);
 
       // Empty input should return true (continue running)
       // Should not output anything special
@@ -88,13 +86,16 @@ public:
     try {
       helix::Shell shell;
 
-      // Exit should set running to false, but since processInput returns false to break the loop
-      // processInputString returns true if continue, false if exit
+      // Exit should set running to false, but since processInput returns false
+      // to break the loop processInputString returns true if continue, false if
+      // exit
       std::string output;
-      captureOutput([&]() {
-        bool continueRunning = shell.processInputString("exit");
-        CPPUNIT_ASSERT(continueRunning == false);
-      }, output);
+      captureOutput(
+          [&]() {
+            bool continueRunning = shell.processInputString("exit");
+            CPPUNIT_ASSERT(continueRunning == false);
+          },
+          output);
 
     } catch (const std::exception &e) {
       CPPUNIT_FAIL("Process exit failed: " + std::string(e.what()));
@@ -106,9 +107,7 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("cd /tmp");
-      }, output);
+      captureOutput([&]() { shell.processInputString("cd /tmp"); }, output);
 
       // Should have executed cd
       // Check that prompt shows /tmp or something, but hard
@@ -123,12 +122,14 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        // First add something to history
-        shell.processInputString("ls");
-        // Then call history
-        shell.processInputString("history");
-      }, output);
+      captureOutput(
+          [&]() {
+            // First add something to history
+            shell.processInputString("ls");
+            // Then call history
+            shell.processInputString("history");
+          },
+          output);
 
       // Output should contain history listing
       CPPUNIT_ASSERT(output.find("ls") != std::string::npos ||
@@ -144,9 +145,7 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("echo hello");
-      }, output);
+      captureOutput([&]() { shell.processInputString("echo hello"); }, output);
 
       // Should have executed echo successfully
       // Debug output removed, so just verify the command executed
@@ -162,9 +161,7 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("jobs");
-      }, output);
+      captureOutput([&]() { shell.processInputString("jobs"); }, output);
 
       // Should print jobs, initially empty
 
@@ -178,9 +175,7 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("fg 1");
-      }, output);
+      captureOutput([&]() { shell.processInputString("fg 1"); }, output);
 
       // Should show job not found or something
 
@@ -194,9 +189,7 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("bg 1");
-      }, output);
+      captureOutput([&]() { shell.processInputString("bg 1"); }, output);
 
       // Should show job not found
 
@@ -213,9 +206,7 @@ public:
       shell.processInputString("cd /tmp");
       // Then cd -
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("cd -");
-      }, output);
+      captureOutput([&]() { shell.processInputString("cd -"); }, output);
 
       // Should cd back
 
@@ -229,10 +220,12 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        bool continueRunning = shell.processInputString("exit 42");
-        CPPUNIT_ASSERT(continueRunning == false);
-      }, output);
+      captureOutput(
+          [&]() {
+            bool continueRunning = shell.processInputString("exit 42");
+            CPPUNIT_ASSERT(continueRunning == false);
+          },
+          output);
 
     } catch (const std::exception &e) {
       CPPUNIT_FAIL("Process exit with status failed: " + std::string(e.what()));
@@ -243,9 +236,7 @@ public:
     try {
       helix::Shell shell;
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("pwd");
-      }, output);
+      captureOutput([&]() { shell.processInputString("pwd"); }, output);
       // Should output current directory (contains /)
       CPPUNIT_ASSERT(output.length() > 0);
       CPPUNIT_ASSERT(output.find("/") != std::string::npos);
@@ -258,9 +249,7 @@ public:
     try {
       helix::Shell shell;
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("export");
-      }, output);
+      captureOutput([&]() { shell.processInputString("export"); }, output);
       // Should execute without error
       CPPUNIT_ASSERT(true);
     } catch (const std::exception &e) {
@@ -274,14 +263,15 @@ public:
       shell.processInputString("export TEST_VAR=test_value");
 
       // Verify the variable was set
-      const char* value = std::getenv("TEST_VAR");
+      const char *value = std::getenv("TEST_VAR");
       CPPUNIT_ASSERT(value != nullptr);
       CPPUNIT_ASSERT_EQUAL(std::string("test_value"), std::string(value));
 
       // Clean up
       unsetenv("TEST_VAR");
     } catch (const std::exception &e) {
-      CPPUNIT_FAIL("Process export with value failed: " + std::string(e.what()));
+      CPPUNIT_FAIL("Process export with value failed: " +
+                   std::string(e.what()));
     }
   }
 
@@ -290,12 +280,11 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("fg");
-      }, output);
+      captureOutput([&]() { shell.processInputString("fg"); }, output);
 
       // Should show job specification missing
-      CPPUNIT_ASSERT(output.find("fg: job specification missing") != std::string::npos);
+      CPPUNIT_ASSERT(output.find("fg: job specification missing") !=
+                     std::string::npos);
 
     } catch (const std::exception &e) {
       CPPUNIT_FAIL("Process fg no arg failed: " + std::string(e.what()));
@@ -307,12 +296,11 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        shell.processInputString("bg");
-      }, output);
+      captureOutput([&]() { shell.processInputString("bg"); }, output);
 
       // Should show job specification missing
-      CPPUNIT_ASSERT(output.find("bg: job specification missing") != std::string::npos);
+      CPPUNIT_ASSERT(output.find("bg: job specification missing") !=
+                     std::string::npos);
 
     } catch (const std::exception &e) {
       CPPUNIT_FAIL("Process bg no arg failed: " + std::string(e.what()));
@@ -324,13 +312,16 @@ public:
       helix::Shell shell;
 
       std::string output;
-      captureOutput([&]() {
-        bool continueRunning = shell.processInputString("exit abc");
-        CPPUNIT_ASSERT(continueRunning == true); // Continues on error
-      }, output);
+      captureOutput(
+          [&]() {
+            bool continueRunning = shell.processInputString("exit abc");
+            CPPUNIT_ASSERT(continueRunning == true); // Continues on error
+          },
+          output);
 
       // Should show numeric argument required
-      CPPUNIT_ASSERT(output.find("exit: numeric argument required") != std::string::npos);
+      CPPUNIT_ASSERT(output.find("exit: numeric argument required") !=
+                     std::string::npos);
 
     } catch (const std::exception &e) {
       CPPUNIT_FAIL("Process exit invalid failed: " + std::string(e.what()));
@@ -343,13 +334,15 @@ public:
 
       // Mock cin with "exit\n"
       std::stringstream input("exit\n");
-      std::streambuf* old_cin = std::cin.rdbuf(input.rdbuf());
+      std::streambuf *old_cin = std::cin.rdbuf(input.rdbuf());
 
       std::string output;
-      captureOutput([&]() {
-        int exit_status = shell.run();
-        CPPUNIT_ASSERT(exit_status == 0);
-      }, output);
+      captureOutput(
+          [&]() {
+            int exit_status = shell.run();
+            CPPUNIT_ASSERT(exit_status == 0);
+          },
+          output);
 
       std::cin.rdbuf(old_cin);
 

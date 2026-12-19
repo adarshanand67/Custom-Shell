@@ -11,6 +11,7 @@ HelixShell v2.0 employs a **composition-based architecture** that prioritizes mo
 The architecture follows the principle of **composition over inheritance**, where complex functionality is built by composing simple, focused components rather than creating deep inheritance hierarchies.
 
 **Benefits:**
+
 - Greater flexibility in component reuse
 - Easier to test components in isolation
 - Reduced coupling between components
@@ -19,6 +20,7 @@ The architecture follows the principle of **composition over inheritance**, wher
 ### Single Responsibility Principle
 
 Each class has a single, well-defined responsibility:
+
 - **ExecutableResolver**: Only PATH searching and executable validation
 - **EnvironmentVariableExpander**: Only variable expansion
 - **FileDescriptorManager**: Only FD redirection management
@@ -29,28 +31,33 @@ Each class has a single, well-defined responsibility:
 HelixShell v2.0 implements the **Dependency Inversion Principle**, where high-level modules depend on abstractions (interfaces) rather than concrete implementations.
 
 **Core Principle:**
+
 > "High-level modules should not depend on low-level modules. Both should depend on abstractions."
 
 **Implementation:**
 
 **Executor Interfaces (`include/executor/interfaces.h`):**
+
 - `IExecutableResolver`: Abstract interface for executable resolution
 - `IEnvironmentExpander`: Abstract interface for environment variable expansion
 - `IFileDescriptorManager`: Abstract interface for FD management
 - `IPipelineManager`: Abstract interface for pipeline execution
 
 **Shell Interfaces (`include/shell/interfaces.h`):**
+
 - `IBuiltinCommandHandler`: Abstract interface for builtin command handlers
 - `IBuiltinDispatcher`: Abstract interface for builtin command dispatching
 - `IJobManager`: Abstract interface for job control
 
 **Benefits:**
+
 - **Testability**: Easy to inject mock implementations for unit testing
 - **Flexibility**: Can swap implementations without changing high-level code
 - **Decoupling**: High-level logic independent of low-level details
 - **Runtime Polymorphism**: Different implementations can be used dynamically
 
 **Example - Executor with Dependency Injection:**
+
 ```cpp
 // Default constructor for production use
 Executor::Executor()
@@ -72,6 +79,7 @@ Executor::Executor(
 ```
 
 **Testing Example:**
+
 ```cpp
 // Create mock implementations
 auto mock_resolver = std::make_unique<MockExecutableResolver>();
@@ -157,6 +165,7 @@ HelixShell/
 **Interface:** Implements `IExecutableResolver`
 
 **Public Interface:**
+
 ```cpp
 class IExecutableResolver {
 public:
@@ -174,6 +183,7 @@ private:
 ```
 
 **Algorithm:**
+
 1. Check if command contains `/` (absolute/relative path)
 2. If yes, validate it directly
 3. If no, iterate through PATH directories
@@ -181,6 +191,7 @@ private:
 5. Return first match or empty string
 
 **Key Design Decisions:**
+
 - Stateless: No member variables, purely functional
 - Const methods: Safe to call from multiple contexts
 - Early return: Optimize for common cases
@@ -192,6 +203,7 @@ private:
 **Interface:** Implements `IEnvironmentExpander`
 
 **Public Interface:**
+
 ```cpp
 class IEnvironmentExpander {
 public:
@@ -208,6 +220,7 @@ private:
 ```
 
 **Algorithm:**
+
 1. Use regex to find all `$VAR` and `${VAR}` patterns
 2. For each match, look up environment variable
 3. Replace with value (or empty string if not found)
@@ -222,6 +235,7 @@ private:
 **Interface:** Implements `IFileDescriptorManager`
 
 **Public Interface:**
+
 ```cpp
 class IFileDescriptorManager {
 public:
@@ -247,11 +261,13 @@ private:
 ```
 
 **RAII Pattern:**
+
 - Constructor saves original FDs using `dup()`
 - Destructor restores FDs and closes saved copies
 - Ensures cleanup even if exceptions occur
 
 **Redirection Types:**
+
 - Input (`<`): `open(O_RDONLY)` + `dup2(fd, STDIN_FILENO)`
 - Output (`>`): `open(O_WRONLY|O_CREAT|O_TRUNC)` + `dup2(fd, STDOUT_FILENO)`
 - Append (`>>`): `open(O_WRONLY|O_CREAT|O_APPEND)` + `dup2(fd, STDOUT_FILENO)`
@@ -264,6 +280,7 @@ private:
 **Interface:** Implements `IPipelineManager`
 
 **Public Interface:**
+
 ```cpp
 class IPipelineManager {
 public:
@@ -286,6 +303,7 @@ private:
 ```
 
 **Pipeline Execution Flow:**
+
 1. Create N-1 pipes for N commands
 2. For each command:
    - Fork a child process
@@ -301,6 +319,7 @@ private:
 4. Return exit status of last command
 
 **Critical FD Management:**
+
 - Parent must close ALL pipe ends after forking
 - Children must close ALL pipes after dup2
 - Failure to close causes deadlocks (writer keeps pipe open)
@@ -333,6 +352,7 @@ public:
 ```
 
 **Execution Flow:**
+
 1. Parse command to determine if single or pipeline
 2. If single:
    - Fork child
@@ -381,6 +401,7 @@ public:
 **Responsibility:** Centralize all shell state
 
 **Structure:**
+
 ```cpp
 struct ShellState {
     std::string current_directory;
@@ -398,6 +419,7 @@ struct ShellState {
 ```
 
 **Benefits:**
+
 - Single source of truth for state
 - Easy to pass to builtin handlers
 - Clear dependency on JobManager and Prompt
@@ -410,6 +432,7 @@ struct ShellState {
 **Interface:** Implements `IBuiltinCommandHandler`
 
 **Interface Definition:**
+
 ```cpp
 class IBuiltinCommandHandler {
 public:
@@ -427,6 +450,7 @@ public:
 ```
 
 **Concrete Implementations:**
+
 - `CdCommandHandler`: Changes directory, updates PWD/OLDPWD
 - `ExitCommandHandler`: Sets running=false, handles exit code
 - `HistoryCommandHandler`: Displays command history
@@ -454,6 +478,7 @@ private:
 ```
 
 **Adding New Builtins:**
+
 1. Create new handler class inheriting from `BuiltinCommandHandler`
 2. Implement `handle()` and `canHandle()` methods
 3. Register in dispatcher constructor
@@ -466,6 +491,7 @@ private:
 **Interface:** Implements `IJobManager`
 
 **Public Interface:**
+
 ```cpp
 class IJobManager {
 public:
@@ -493,6 +519,7 @@ private:
 ```
 
 **Job Lifecycle:**
+
 1. Command executed with `&` → `addJob()`
 2. User runs `jobs` → `printJobs()`
 3. User runs `fg %1` → `bringToForeground(1)`
@@ -520,6 +547,7 @@ private:
 ```
 
 **REPL Flow:**
+
 1. `showPrompt()`: Display prompt
 2. `readInput()`: Get user input via readline
 3. `processInput()`:
@@ -537,10 +565,11 @@ private:
 **Where:** Executor, Shell, all major components
 **Why:** High-level modules should depend on abstractions, not concrete implementations
 **Implementation:**
+
 - All executor components define interfaces (`IExecutableResolver`, `IEnvironmentExpander`, etc.)
 - All shell components define interfaces (`IBuiltinCommandHandler`, `IBuiltinDispatcher`, `IJobManager`)
 - Main classes (Executor, Shell) depend on these interfaces
-**Benefit:**
+  **Benefit:**
 - Easy to test with mock implementations
 - Can swap implementations at runtime
 - Decouples high-level logic from low-level details
@@ -563,6 +592,7 @@ private:
 **Where:** Constructor injection of components (Executor has two constructors)
 **Why:** Explicit dependencies, easier to mock for testing
 **Implementation:**
+
 ```cpp
 // Production: default implementations
 Executor executor;
@@ -570,6 +600,7 @@ Executor executor;
 // Testing: inject mocks
 Executor executor(mock_resolver, mock_expander, mock_fd_mgr, mock_pipe_mgr);
 ```
+
 **Benefit:** Better testability, clearer component relationships, inversion of control
 
 ### 5. RAII (Resource Acquisition Is Initialization)
@@ -591,6 +622,7 @@ Executor executor(mock_resolver, mock_expander, mock_fd_mgr, mock_pipe_mgr);
 Each component can be tested independently:
 
 **ExecutableResolver:**
+
 ```cpp
 ExecutableResolver resolver;
 ASSERT_EQ("/bin/ls", resolver.findExecutable("ls"));
@@ -598,6 +630,7 @@ ASSERT_EQ("", resolver.findExecutable("nonexistent"));
 ```
 
 **EnvironmentVariableExpander:**
+
 ```cpp
 setenv("TEST_VAR", "value", 1);
 EnvironmentVariableExpander expander;
@@ -638,13 +671,13 @@ ASSERT_FALSE(shell.processInputString("exit"));
 
 ### Code Metrics
 
-| Metric | Before | After | Change |
-|--------|--------|-------|--------|
-| Executor LOC | 435 | 180 | -59% |
-| Shell LOC | 425 | 315 | -26% |
-| Total Classes | 7 | 17 | +143% |
-| Avg Class Size | ~200 | ~70 | -65% |
-| Cyclomatic Complexity | High | Low | ↓↓↓ |
+| Metric                | Before | After | Change |
+| --------------------- | ------ | ----- | ------ |
+| Executor LOC          | 435    | 180   | -59%   |
+| Shell LOC             | 425    | 315   | -26%   |
+| Total Classes         | 7      | 17    | +143%  |
+| Avg Class Size        | ~200   | ~70   | -65%   |
+| Cyclomatic Complexity | High   | Low   | ↓↓↓    |
 
 ## Future Enhancements
 

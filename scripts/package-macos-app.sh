@@ -13,8 +13,8 @@ DEST_BINARY="$APP_DIR/Contents/MacOS/helix"
 DMG_OUT="release/Helix-Shell-${VERSION}-macos.dmg"
 
 if [ ! -f "$BINARY" ]; then
-    echo "Build the project first: make build"
-    exit 1
+	echo "Build the project first: make build"
+	exit 1
 fi
 
 mkdir -p release
@@ -33,18 +33,18 @@ plutil -replace CFBundleShortVersionString -string "$BARE" "$APP_DIR/Contents/In
 
 # Build DMG
 if ! command -v create-dmg &>/dev/null; then
-    echo "create-dmg not found: brew install create-dmg"
-    exit 1
+	echo "create-dmg not found: brew install create-dmg"
+	exit 1
 fi
 
 create-dmg \
-    --volname "Helix Shell $BARE" \
-    --window-pos 200 120 \
-    --window-size 600 400 \
-    --icon-size 100 \
-    --app-drop-link 450 185 \
-    "$DMG_OUT" \
-    "$APP_DIR"
+	--volname "Helix Shell $BARE" \
+	--window-pos 200 120 \
+	--window-size 600 400 \
+	--icon-size 100 \
+	--app-drop-link 450 185 \
+	"$DMG_OUT" \
+	"$APP_DIR"
 
 SHA=$(shasum -a 256 "$DMG_OUT" | awk '{print $1}')
 echo ""
